@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- All videos for -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    #videoPair {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+</style>
+
+</head>
+<body style="text-align:center; background-color: rgb(0, 0, 0);">
+
+
+
+<div style="font-size:45px; color: rgb(37, 111, 247); background-color: black ; height: 75px;" id="title">Your dream world</div>
+
+<div id = "videoSpace">
+<!------------------------------------------------------------------------------------------------------------------------>
+<!-- First video-->
+<video id="clouds"  width="1300" loop autoplay >
+    <source src="/assets/Untitled-2.mp4">
+</video>
+
+
+
+<!-- Scene 2: Dream videos -->
+<div id="dreamVideos" style="display:none">
+    <div class="videoPair" style="column-gap: 25px;">   
+          <button id="happyDream">
+        <video id="good" width="400" loop autoplay>
+           <source src="assets/FirstChoice.mp4">
+        </video>
+        </button>
+
+        <button id="creepyDream">
+        <video id="pink" width="400" loop autoplay>
+           <source src="assets/weird.mp4">
+        </video></button>
+    </div>
+</div>
+
+<!-- Good dreams -->
+ <div id="goodDreamVideos" style="display:none">
+    <div class="videoPair">
+   
+        <video id="dreamy" width="400" loop autoplay>
+            <source src="/assets/dreamy.mp4">
+        </video>
+
+        <video id="journey" width="400" loop autoplay>
+            <source src="/assets/journey.mp4">
+        </video>
+    </div>
+</div>
+
+<!-- Scene 3: Bad dream videos -->
+<div id="badDreamVideos" style="display:none">
+    <div class="videoPair">
+   
+        <video id="abandoned" width="500" loop autoplay>
+            <source src="/assets/abandoned.mp4">
+        </video>
+
+        <video id="crawl" width="500" loop autoplay>
+            <source src="/assets/crawl.mp4">
+        </video>
+    </div>
+</div>
+</div>
+<!------------------------------------------------------------------------------------------------------------------------><br>
+<div id="textArea">
+
+    <Button id="start" style="width: 152px; height: 60px; border-radius: 40px; background-color: rgb(119, 68, 155); font-size: large;
+             box-shadow: rgb(238, 239, 238);" >Click to start dreaming</Button>
+
+
+
+    <div id = "currentText">
+
+        <div id="firstScene" style="display: none;"> <!--Hiding for now-->
+            <p style="color: rgb(182, 92, 220) ">Hello, I am the weird voice in your head telling you "Hey, this is a dream". <br>
+            You can be called anything you want here, what should I call you?</p>
+                <input type="textfield" placeholder="Enter name here" id="name" value=""/>
+            <br>
+            <br>
+                <button id="savebtn">Save</button>
+             <br>
+                 
+        </div>
+            
+    </div>
+        <div id="secondScene" style="display:none;">
+            <p style="color: yellow">Welcome, now what kind of dream adventure do you want to go on?
+                <br> Click on
+                the video to start your dream.
+            </p>
+        </div>
+
+
+
+
+</div>
+</div>
+
+
+
+<!------------------------------------------------------------------------------------------------------------------------>
+
+ <script>
+    $(document).ready(function() {
+$("#start").click(function() {
+    $("#start").fadeOut(1000);
+    $("#firstScene").fadeIn(2000);
+});
+
+
+    let name = "";
+
+    $("#savebtn").click(function() {
+       name = $("#name").val(); // Get the input value and save to variable
+       $("#firstScene").fadeOut();
+       $("#secondScene").fadeIn();
+       $("#clouds").fadeOut();
+       $("#dreamVideos").fadeIn();
+    }); 
+
+    $("#happyDream").click(function() {
+        $("#dreamVideos").fadeOut();
+        $("#goodDreamVideos").fadeIn()
+
+
+    })
+
+
+    
+    }) 
+ </script>      
+
+ <script>
+
+
+ </script>
+
+ 
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+</body>
+</html>
